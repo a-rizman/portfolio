@@ -1,0 +1,226 @@
+---
+// cela stran, lang pove kateri jezik se prikaže
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import Zastavice from './Zastavice.astro';
+import Casovnica from './Casovnica.astro';
+import { vsebina } from '../data/jeziki-strani.js';
+import { besedila } from '../data/besedila.js';
+
+const { lang = 'sl' } = Astro.props;
+const { profil, povezave, izobrazba, izkusnje, podrocja, vescine, jeziki, projekti } = vsebina(lang);
+const t = besedila[lang];
+
+const ids = ['o-meni', 'izobrazba', 'izkusnje', 'vescine', 'projekti', 'kontakt'];
+const ikone = ['user', 'graduation-cap', 'briefcase-business', 'wrench', 'folder-open', 'mail'];
+const nav = ids.map((id, i) => ({ id, label: t.nav[i], ikona: ikone[i] }));
+const polnoIme = `${profil.ime} ${profil.priimek}`;
+const inicialke = `${profil.ime[0]}${profil.priimek[0]}`;
+const kategorije = [...new Set(projekti.map((p) => p.kategorija))];
+const leto = new Date().getFullYear();
+
+// polja v obrazcu
+const polja = [
+  { name: 'ime', label: t.ime, ikona: 'user', autocomplete: 'name', max: 100 },
+  { name: 'email', label: t.eposta, ikona: 'mail', type: 'email', autocomplete: 'email', max: 200 },
+  { name: 'zadeva', label: t.zadeva, ikona: 'pencil', max: 150 },
+];
+---
+<Base lang={lang}>
+  <a class="skip" href="#vsebina">{t.preskoci}</a>
+
+  <aside class="sidebar">
+    <div class="who">
+      <div class="photo">
+        {profil.slika
+          ? <img src={profil.slika} alt={polnoIme} width="132" height="132" />
+          : <span aria-hidden="true">{inicialke}</span>}
+      </div>
+      <div class="who-text">
+        <p class="name">{polnoIme}</p>
+        <p class="role">{profil.vloga}</p>
+      </div>
+    </div>
+
+    <ul class="info">
+      <li><Icon name="map-pin" size={15} />{profil.lokacija}</li>
+      <li><Icon name="mail" size={15} /><a href={`mailto:${profil.email}`}>{profil.email}</a></li>
+      {povezave.map((p) => (
+        <li><Icon name={p.ikona} size={15} /><a href={p.url} target="_blank" rel="noopener noreferrer">{p.uporabnik}</a></li>
+      ))}
+    </ul>
+
+    <!-- meni, na telefonu vrstica z zastavicami in gumbom ki odpre seznam -->
+    <div class="menu" id="menu">
+      <div class="menu-bar">
+        <!-- zastavice v vrstici, samo na telefonu -->
+        <Zastavice lang={lang} label={t.jezik} class="menu-lang" />
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="side-nav" aria-label={t.meni}>
+          <Icon name="menu" size={22} class="ico-open" /><Icon name="x" size={22} class="ico-close" />
+        </button>
+      </div>
+      <div class="menu-list">
+        <nav class="side-nav" id="side-nav" aria-label={t.razdelki}>
+          {nav.map((n) => <a href={`#${n.id}`} data-nav={n.id}><Icon name={n.ikona} size={16} />{n.label}</a>)}
+        </nav>
+      </div>
+    </div>
+
+    <div class="side-foot">
+      <Zastavice lang={lang} label={t.jezik} />
+      {profil.cv && (
+        <a class="cv-btn" href={profil.cv} target="_blank" rel="noopener" download><Icon name="download" size={16} />{t.prenesiCv}</a>
+      )}
+      <small class="copy">© {leto} {polnoIme}</small>
+    </div>
+  </aside>
+
+  <main id="vsebina">
+    <!-- O MENI -->
+    <section id="o-meni" class="section intro">
+      <h1>{t.pozdrav} <span class="hl">{t.pozdravHl}</span>.</h1>
+      {profil.povzetek.map((odst) => <p class="lead">{odst}</p>)}
+      <div class="intro-actions">
+        <a class="btn" href="#kontakt"><Icon name="send" size={16} />{t.kontaktirajMe}</a>
+        <a class="btn btn-outline" href="#projekti"><Icon name="folder-open" size={16} />{t.mojiProjekti}</a>
+        <span class="round-links">
+          {povezave.map((p) => (
+            <a href={p.url} target="_blank" rel="noopener noreferrer" aria-label={p.ime} title={p.ime}><Icon name={p.ikona} size={18} /></a>
+          ))}
+        </span>
+      </div>
+    </section>
+
+    <!-- IZOBRAZBA -->
+    <section id="izobrazba" class="section">
+      <header class="sec-head">
+        <h2>{t.izobrazba}</h2>
+        <p>{t.izobrazbaPod}</p>
+      </header>
+      <Casovnica seznam={izobrazba} />
+    </section>
+
+    <!-- IZKUŠNJE -->
+    <section id="izkusnje" class="section">
+      <header class="sec-head">
+        <h2>{t.izkusnje}</h2>
+        <p>{t.izkusnjePod}</p>
+      </header>
+      <Casovnica seznam={izkusnje} />
+    </section>
+
+    <!-- VEŠČINE -->
+    <section id="vescine" class="section">
+      <header class="sec-head">
+        <h2>{t.vescine}</h2>
+        <p>{t.vescinePod}</p>
+      </header>
+
+      <div class="areas">
+        {podrocja.map((a) => (
+          <div class="area">
+            <span class="area-ico"><Icon name={a.ikona} size={20} /></span>
+            <div><h3>{a.naziv}</h3><p>{a.opis}</p></div>
+          </div>
+        ))}
+      </div>
+
+      {vescine.map((g) => (
+        <div class="skill-block">
+          <h3 class="sub-title">{g.naslov}</h3>
+          <div class="skills">
+            {g.seznam.map((s) => (
+              <div class="skill">
+                <span class="skill-ico">{s.ikona ? <Icon name={s.ikona} size={24} brand /> : <b>{s.kratica}</b>}</span>
+                <div class="skill-body">
+                  <div class="skill-top"><span class="skill-name">{s.ime}</span><span class="pct">{s.raven}%</span></div>
+                  <progress class="bar" max="100" value={s.raven} aria-label={`${s.ime}: ${s.raven} %`}>{s.raven}%</progress>
+                  <p class="skill-meta"><b>{s.leta}</b> {t.letIzkusenj} · {s.opis}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+
+      <div class="skill-block">
+        <h3 class="sub-title">{t.jeziki}</h3>
+        <div class="langs">
+          {jeziki.map((j) => (
+            <div class="lang">
+              <img class="lang-badge" src={j.zastava} alt="" width="40" height="40" />
+              <div><p><b>{j.jezik}</b> <span class="muted">· {j.raven}</span></p><p class="muted small">{j.opis}</p></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJEKTI -->
+    <section id="projekti" class="section">
+      <header class="sec-head">
+        <h2>{t.projekti}</h2>
+        <p>{t.projektiPod}</p>
+      </header>
+      <div class="filters" role="group" aria-label={t.filtriraj}>
+        <button type="button" data-filter="vse" aria-pressed="true">{t.vse} <span>({projekti.length})</span></button>
+        {kategorije.map((k) => (
+          <button type="button" data-filter={k} aria-pressed="false">
+            {k} <span>({projekti.filter((p) => p.kategorija === k).length})</span>
+          </button>
+        ))}
+      </div>
+      <div class="projects">
+        {projekti.map((p) => (
+          <article class="project" data-cat={p.kategorija}>
+            <div class="project-media">
+              {p.slika ? <img src={p.slika} alt="" loading="lazy" /> : <Icon name={p.ikona || 'folder-open'} size={40} />}
+            </div>
+            <div class="project-body">
+              <p class="project-cat">{p.kategorija} · {p.leto}</p>
+              <h3>{p.naslov}</h3>
+              <p class="desc">{p.opis}</p>
+              <ul class="chips light">{p.tehnologije.map((o) => <li>{o}</li>)}</ul>
+              {(p.koda || p.demo) && (
+                <p class="project-links">
+                  {p.koda && <a href={p.koda} target="_blank" rel="noopener noreferrer"><Icon name="github" size={15} />{t.koda}</a>}
+                  {p.demo && <a href={p.demo} target="_blank" rel="noopener noreferrer"><Icon name="external-link" size={15} />Demo</a>}
+                </p>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section id="kontakt" class="section">
+      <header class="sec-head">
+        <h2>{t.kontakt}</h2>
+        <p>{t.kontaktPod}</p>
+      </header>
+      <form class="contact" id="contact-form" data-email={profil.email} data-napaka={t.napaka} data-odpiram={t.odpiram} novalidate>
+        <div class="fields">
+          {polja.map((f) => (
+            <label class="field" data-obvezno={t.obvezno}><span class="f-ico"><Icon name={f.ikona} size={17} /></span><input name={f.name} type={f.type} autocomplete={f.autocomplete} placeholder={`${f.label} *`} aria-label={f.label} required maxlength={f.max} /></label>
+          ))}
+        </div>
+        <label class="field area-field" data-obvezno={t.obvezno}><textarea name="sporocilo" placeholder={`${t.sporocilo} *`} aria-label={t.sporocilo} required maxlength="5000" rows="7"></textarea></label>
+        <div class="form-end">
+          <button class="btn btn-lg" type="submit"><Icon name="send" size={17} />{t.poslji}</button>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <h3 class="sub-title">{t.dosegljiv}</h3>
+      <div class="channels">
+        <a class="channel" href={`mailto:${profil.email}`}><span class="ch-ico"><Icon name="mail" size={22} /></span><span><b>{t.eposta}</b><small>{profil.email}</small></span></a>
+        {povezave.map((p) => (
+          <a class="channel" href={p.url} target="_blank" rel="noopener noreferrer"><span class="ch-ico"><Icon name={p.ikona} size={22} /></span><span><b>{p.ime}</b><small>@{p.uporabnik}</small></span></a>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <script src="../scripts/main.js"></script>
+</Base>

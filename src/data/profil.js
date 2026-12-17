@@ -121,9 +121,9 @@ export const vescine = [
 
 // Jeziki
 export const jeziki = [
-  { jezik: 'Slovenščina', raven: 'Materni jezik', opis: 'Naravni govorec, odlično ustno in pisno sporazumevanje.', kratica: 'SL', zastava: '/flags/si.svg', },
-  { jezik: 'Angleščina', raven: 'Delovno znanje', opis: 'Razumevanje tehnične dokumentacije ter osnovno ustno in pisno sporazumevanje pri delu.', kratica: 'EN', zastava: '/flags/en.svg', },
-  { jezik: 'Hrvaščina', raven: 'Osnovno', opis: 'Osnovno razumevanje in sporazumevanje.', kratica: 'HR', zastava: '/flags/hr.svg', },
+  { jezik: 'Slovenščina', raven: 'Materni jezik', opis: 'Naravni govorec, odlično ustno in pisno sporazumevanje.', zastava: '/flags/si.svg' },
+  { jezik: 'Angleščina', raven: 'Delovno znanje', opis: 'Razumevanje tehnične dokumentacije ter osnovno ustno in pisno sporazumevanje pri delu.', zastava: '/flags/en.svg' },
+  { jezik: 'Hrvaščina', raven: 'Osnovno', opis: 'Osnovno razumevanje in sporazumevanje.', zastava: '/flags/hr.svg' },
 ];
 
 // Projekti, kategorija je za filtre, slika ni obvezna

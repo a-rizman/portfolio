@@ -1,4 +1,4 @@
-// js za stran, deluje tudi brez njega
+// js za stran: aktivni razdelek, meni na telefonu, filtri in obrazec
 
 // aktivni razdelek v meniju
 const links = document.querySelectorAll('[data-nav]');
@@ -20,6 +20,26 @@ const spy = new IntersectionObserver(
 sections.forEach((s) => spy.observe(s));
 setActive(location.hash.slice(1) || sections[0]?.id);
 
+// meni na telefonu, gumb odpre in zapre seznam
+const menu = document.getElementById('menu');
+const menuBtn = menu?.querySelector('.menu-btn');
+const setMenu = (odprt) => {
+  menu.classList.toggle('open', odprt);
+  menuBtn.setAttribute('aria-expanded', String(odprt));
+};
+if (menuBtn) {
+  menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  // zapre se ko izbereš razdelek, z esc ali klikom drugam
+  menu.querySelectorAll('.side-nav a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('open')) {
+      setMenu(false);
+      menuBtn.focus();
+    }
+  });
+  document.addEventListener('click', (e) => !menu.contains(e.target) && setMenu(false));
+}
+
 // filtri projektov
 const buttons = document.querySelectorAll('[data-filter]');
 buttons.forEach((b) =>
@@ -27,7 +47,7 @@ buttons.forEach((b) =>
     const f = b.dataset.filter;
     buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     document.querySelectorAll('.project').forEach((p) => {
-      p.hidden = f !== 'Vse' && p.dataset.cat !== f;
+      p.hidden = f !== 'vse' && p.dataset.cat !== f;
     });
   }),
 );
@@ -40,7 +60,7 @@ if (form) {
   form.addEventListener('submit', (ev) => {
     ev.preventDefault();
     if (!form.checkValidity()) {
-      msg.textContent = 'Prosim, izpolni vsa polja in vpiši veljaven e-poštni naslov.';
+      msg.textContent = form.dataset.napaka;
       msg.dataset.state = 'error';
       form.querySelector(':invalid')?.focus();
       return;
@@ -52,7 +72,7 @@ if (form) {
       `?subject=${encodeURIComponent(d.get('zadeva'))}` +
       `&body=${encodeURIComponent(body)}`;
     window.location.href = url;
-    msg.textContent = 'Odpiram tvoj e-poštni program …';
+    msg.textContent = form.dataset.odpiram;
     msg.dataset.state = 'ok';
   });
 }

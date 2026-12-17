@@ -13,4 +13,10 @@ export default defineConfig({
     build: { assetsInlineLimit: 0 },
   },
   compressHTML: true,
+  // jeziki, slovenščina na / angleščina na /en/ hrvaščina na /hr/
+  i18n: {
+    defaultLocale: 'sl',
+    locales: ['sl', 'en', 'hr'],
+    routing: { prefixDefaultLocale: false },
+  },
 });

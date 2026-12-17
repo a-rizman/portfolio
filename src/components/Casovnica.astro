@@ -1,0 +1,24 @@
+---
+// časovnica za izobrazbo in izkušnje
+import Icon from './Icon.astro';
+
+const { seznam } = Astro.props;
+---
+<ol class="timeline">
+  {seznam.map((e) => (
+    <li class="tl-item">
+      {e.logo
+        ? <div class="tl-badge has-logo"><img src={e.logo} alt="" /></div>
+        : <div class="tl-badge"><Icon name={e.ikona} size={24} /></div>}
+      <div class="tl-body">
+        <div class="tl-head">
+          <h3>{e.naziv}</h3>
+          <span class="date"><Icon name="calendar" size={14} />{e.od} <span class="arrow">→</span> <b>{e.do}</b></span>
+        </div>
+        <p class="meta"><span><Icon name="building-2" size={14} />{e.ustanova ?? e.podjetje}</span><span><Icon name="map-pin" size={14} />{e.kraj}</span></p>
+        <p class="desc">{e.opis}</p>
+        <ul class="chips">{e.oznake.map((o) => <li>{o}</li>)}</ul>
+      </div>
+    </li>
+  ))}
+</ol>

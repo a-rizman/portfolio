@@ -1,0 +1,11 @@
+---
+// preklop jezika z zastavicami
+import { jezikiStrani } from '../data/jeziki-strani.js';
+
+const { lang, label, class: cls } = Astro.props;
+---
+<nav class:list={['lang-switch', cls]} aria-label={label}>
+  {jezikiStrani.map((j) => (
+    <a href={j.url} hreflang={j.lang} lang={j.lang} title={j.ime} class={j.lang === lang ? 'active' : undefined} aria-current={j.lang === lang ? 'true' : undefined}><img src={j.zastava} alt="" width="18" height="18" />{j.kratica}</a>
+  ))}
+</nav>
