@@ -56,6 +56,3 @@ if (form) {
     msg.dataset.state = 'ok';
   });
 }
-
-// prenesi cv, odpre tiskanje (shrani kot pdf)
-document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => window.print()));

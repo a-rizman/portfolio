@@ -45,7 +45,9 @@ const leto = new Date().getFullYear();
     </nav>
 
     <div class="side-foot">
-      <button class="print-btn" type="button" data-print><Icon name="download" size={16} />Prenesi CV</button>
+      {profil.cv && (
+        <a class="cv-btn" href={profil.cv} target="_blank" rel="noopener" download><Icon name="download" size={16} />Prenesi CV</a>
+      )}
       <small class="copy">© {leto} {polnoIme}</small>
     </div>
   </aside>
@@ -53,12 +55,12 @@ const leto = new Date().getFullYear();
   <main id="vsebina">
     <!-- O MENI -->
     <section id="o-meni" class="section intro">
-      <h1>Živjo, sem <span class="hl">{profil.ime}</span>.</h1>
+      <h1>Dobrodošli na mojem <span class="hl">portfoliu</span>.</h1>
       <a class="mail-line" href={`mailto:${profil.email}`}><Icon name="mail" size={17} />{profil.email}</a>
       {profil.povzetek.map((odst) => <p class="lead">{odst}</p>)}
       <div class="intro-actions">
-        <a class="btn" href="#kontakt"><Icon name="send" size={16} />Piši mi</a>
-        <a class="btn btn-outline" href="#projekti"><Icon name="folder-open" size={16} />Poglej projekte</a>
+        <a class="btn" href="#kontakt"><Icon name="send" size={16} />Kontaktirajte me</a>
+        <a class="btn btn-outline" href="#projekti"><Icon name="folder-open" size={16} />Moji projekti</a>
         <span class="round-links">
           {povezave.map((p) => (
             <a href={p.url} target="_blank" rel="noopener noreferrer" aria-label={p.ime} title={p.ime}><Icon name={p.ikona} size={18} /></a>
@@ -71,7 +73,7 @@ const leto = new Date().getFullYear();
     <section id="izobrazba" class="section">
       <header class="sec-head">
         <h2>Izobrazba</h2>
-        <p>Moja akademska pot do zdaj.</p>
+        <p>Pregled mojega formalnega izobraževanja.</p>
       </header>
       <ol class="timeline">
         {izobrazba.map((e) => (
@@ -97,7 +99,7 @@ const leto = new Date().getFullYear();
     <section id="izkusnje" class="section">
       <header class="sec-head">
         <h2>Delovne izkušnje</h2>
-        <p>Kje sem do zdaj delal in kaj sem se naučil.</p>
+        <p>Delovne izkušnje in praksa, ki sem jih pridobil ob študiju.</p>
       </header>
       <ol class="timeline">
         {izkusnje.map((e) => (
@@ -123,7 +125,7 @@ const leto = new Date().getFullYear();
     <section id="vescine" class="section">
       <header class="sec-head">
         <h2>Veščine</h2>
-        <p>Področja, ki me zanimajo, in orodja, s katerimi delam.</p>
+        <p>Področja, na katera se usmerjam, in tehnologije, ki jih uporabljam.</p>
       </header>
 
       <div class="areas">
@@ -206,7 +208,7 @@ const leto = new Date().getFullYear();
     <section id="kontakt" class="section">
       <header class="sec-head">
         <h2>Kontakt</h2>
-        <p>Imaš vprašanje, ponudbo za delo ali idejo za projekt? Piši mi.</p>
+        <p>Za ponudbe za delo, sodelovanje ali vprašanja mi lahko pišete prek obrazca.</p>
       </header>
       <form class="contact" id="contact-form" data-email={profil.email} novalidate>
         <div class="fields">
@@ -221,7 +223,7 @@ const leto = new Date().getFullYear();
         </div>
       </form>
 
-      <h3 class="sub-title">Ali pa …</h3>
+      <h3 class="sub-title">Dosegljiv sem tudi prek e-pošte, GitHuba in LinkedIna.</h3>
       <div class="channels">
         <a class="channel" href={`mailto:${profil.email}`}><span class="ch-ico"><Icon name="mail" size={22} /></span><span><b>E-pošta</b><small>{profil.email}</small></span></a>
         {povezave.map((p) => (
