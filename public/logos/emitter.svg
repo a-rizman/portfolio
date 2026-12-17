@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="emitter-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect x="0" y="0" width="100" height="100" fill="#FFFFFF" />
+      <rect x="48" y="15" width="4" height="70" fill="#000000" />
+      <rect x="34.5" y="35" width="31" height="9.5" rx="3.5" fill="#000000" />
+      <rect x="34.5" y="55.5" width="31" height="9.5" rx="3.5" fill="#000000" />
+    </mask>
+  </defs>
+
+  <circle cx="50" cy="50" r="45.5" fill="none" stroke="#A01925" stroke-width="6.5" />
+
+  <g transform="rotate(-33 50 50)">
+    <g mask="url(#emitter-cut)">
+      <rect x="24" y="23" width="28" height="54" rx="8.5" fill="#A01925" />
+      <rect x="48" y="23" width="28" height="54" rx="8.5" fill="#5C6468" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,235 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { profil, povezave, izobrazba, izkusnje, podrocja, vescine, jeziki, projekti } from '../data/profil.js';
+
+const nav = [
+  { id: 'o-meni', label: 'O meni', ikona: 'user' },
+  { id: 'izobrazba', label: 'Izobrazba', ikona: 'graduation-cap' },
+  { id: 'izkusnje', label: 'Izkušnje', ikona: 'briefcase-business' },
+  { id: 'vescine', label: 'Veščine', ikona: 'wrench' },
+  { id: 'projekti', label: 'Projekti', ikona: 'folder-open' },
+  { id: 'kontakt', label: 'Kontakt', ikona: 'mail' },
+];
+const polnoIme = `${profil.ime} ${profil.priimek}`;
+const inicialke = `${profil.ime[0]}${profil.priimek[0]}`;
+const kategorije = ['Vse', ...new Set(projekti.map((p) => p.kategorija))];
+const leto = new Date().getFullYear();
+---
+<Base>
+  <a class="skip" href="#vsebina">Preskoči na vsebino</a>
+
+  <aside class="sidebar">
+    <div class="who">
+      <div class="photo">
+        {profil.slika
+          ? <img src={profil.slika} alt={polnoIme} width="132" height="132" />
+          : <span aria-hidden="true">{inicialke}</span>}
+      </div>
+      <div class="who-text">
+        <p class="name">{polnoIme}</p>
+        <p class="role">{profil.vloga}</p>
+      </div>
+    </div>
+
+    <ul class="info">
+      <li><Icon name="map-pin" size={15} />{profil.lokacija}</li>
+      <li><Icon name="mail" size={15} /><a href={`mailto:${profil.email}`}>{profil.email}</a></li>
+      {povezave.map((p) => (
+        <li><Icon name={p.ikona} size={15} /><a href={p.url} target="_blank" rel="noopener noreferrer">{p.uporabnik}</a></li>
+      ))}
+    </ul>
+
+    <nav class="side-nav" aria-label="Razdelki">
+      {nav.map((n) => <a href={`#${n.id}`} data-nav={n.id}><Icon name={n.ikona} size={16} />{n.label}</a>)}
+    </nav>
+
+    <div class="side-foot">
+      <button class="print-btn" type="button" data-print><Icon name="download" size={16} />Prenesi CV</button>
+      <small class="copy">© {leto} {polnoIme}</small>
+    </div>
+  </aside>
+
+  <main id="vsebina">
+    <!-- O MENI -->
+    <section id="o-meni" class="section intro">
+      <h1>Živjo, sem <span class="hl">{profil.ime}</span>.</h1>
+      <a class="mail-line" href={`mailto:${profil.email}`}><Icon name="mail" size={17} />{profil.email}</a>
+      {profil.povzetek.map((odst) => <p class="lead">{odst}</p>)}
+      <div class="intro-actions">
+        <a class="btn" href="#kontakt"><Icon name="send" size={16} />Piši mi</a>
+        <a class="btn btn-outline" href="#projekti"><Icon name="folder-open" size={16} />Poglej projekte</a>
+        <span class="round-links">
+          {povezave.map((p) => (
+            <a href={p.url} target="_blank" rel="noopener noreferrer" aria-label={p.ime} title={p.ime}><Icon name={p.ikona} size={18} /></a>
+          ))}
+        </span>
+      </div>
+    </section>
+
+    <!-- IZOBRAZBA -->
+    <section id="izobrazba" class="section">
+      <header class="sec-head">
+        <h2>Izobrazba</h2>
+        <p>Moja akademska pot do zdaj.</p>
+      </header>
+      <ol class="timeline">
+        {izobrazba.map((e) => (
+          <li class="tl-item">
+            {e.logo
+              ? <div class="tl-badge has-logo" style={`--logo: url('${e.logo}')`}></div>
+              : <div class="tl-badge"><Icon name={e.ikona} size={24} /></div>}
+            <div class="tl-body">
+              <div class="tl-head">
+                <h3>{e.naziv}</h3>
+                <span class="date"><Icon name="calendar" size={14} />{e.od} <span class="arrow">→</span> <b>{e.do}</b></span>
+              </div>
+              <p class="meta"><span><Icon name="building-2" size={14} />{e.ustanova}</span><span><Icon name="map-pin" size={14} />{e.kraj}</span></p>
+              <p class="desc">{e.opis}</p>
+              <ul class="chips">{e.oznake.map((t) => <li>{t}</li>)}</ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- IZKUŠNJE -->
+    <section id="izkusnje" class="section">
+      <header class="sec-head">
+        <h2>Delovne izkušnje</h2>
+        <p>Kje sem do zdaj delal in kaj sem se naučil.</p>
+      </header>
+      <ol class="timeline">
+        {izkusnje.map((e) => (
+          <li class="tl-item">
+            {e.logo
+              ? <div class="tl-badge has-logo" style={`--logo: url('${e.logo}')`}></div>
+              : <div class="tl-badge"><Icon name={e.ikona} size={24} /></div>}
+            <div class="tl-body">
+              <div class="tl-head">
+                <h3>{e.naziv}</h3>
+                <span class="date"><Icon name="calendar" size={14} />{e.od} <span class="arrow">→</span> <b>{e.do}</b></span>
+              </div>
+              <p class="meta"><span><Icon name="building-2" size={14} />{e.podjetje}</span><span><Icon name="map-pin" size={14} />{e.kraj}</span></p>
+              <p class="desc">{e.opis}</p>
+              <ul class="chips">{e.oznake.map((t) => <li>{t}</li>)}</ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- VEŠČINE -->
+    <section id="vescine" class="section">
+      <header class="sec-head">
+        <h2>Veščine</h2>
+        <p>Področja, ki me zanimajo, in orodja, s katerimi delam.</p>
+      </header>
+
+      <div class="areas">
+        {podrocja.map((a) => (
+          <div class="area">
+            <span class="area-ico"><Icon name={a.ikona} size={20} /></span>
+            <div><h3>{a.naziv}</h3><p>{a.opis}</p></div>
+          </div>
+        ))}
+      </div>
+
+      {vescine.map((g) => (
+        <div class="skill-block">
+          <h3 class="sub-title">{g.naslov}</h3>
+          <div class="skills">
+            {g.seznam.map((s) => (
+              <div class="skill">
+                <span class="skill-ico">{s.ikona ? <Icon name={s.ikona} size={24} brand /> : <b>{s.kratica}</b>}</span>
+                <div class="skill-body">
+                  <div class="skill-top"><span class="skill-name">{s.ime}</span><span class="pct">{s.raven}%</span></div>
+                  <progress class="bar" max="100" value={s.raven} aria-label={`${s.ime}: ${s.raven} %`}>{s.raven}%</progress>
+                  <p class="skill-meta"><b>{s.leta}</b> let izkušenj · {s.opis}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+
+      <div class="skill-block">
+        <h3 class="sub-title">Jeziki</h3>
+        <div class="langs">
+          {jeziki.map((j) => (
+            <div class="lang">
+              <span class="lang-badge has-flag" style={`--flag: url('${j.zastava}')`}></span>
+              <div><p><b>{j.jezik}</b> <span class="muted">· {j.raven}</span></p><p class="muted small">{j.opis}</p></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJEKTI -->
+    <section id="projekti" class="section">
+      <header class="sec-head">
+        <h2>Projekti</h2>
+        <p>Izbor projektov, na katerih sem delal.</p>
+      </header>
+      <div class="filters" role="group" aria-label="Filtriraj projekte">
+        {kategorije.map((k, i) => (
+          <button type="button" data-filter={k} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {k} <span>({k === 'Vse' ? projekti.length : projekti.filter((p) => p.kategorija === k).length})</span>
+          </button>
+        ))}
+      </div>
+      <div class="projects">
+        {projekti.map((p) => (
+          <article class="project" data-cat={p.kategorija}>
+            <div class="project-media">
+              {p.slika ? <img src={p.slika} alt="" loading="lazy" /> : <Icon name={p.ikona || 'folder-open'} size={40} />}
+            </div>
+            <div class="project-body">
+              <p class="project-cat">{p.kategorija} · {p.leto}</p>
+              <h3>{p.naslov}</h3>
+              <p class="desc">{p.opis}</p>
+              <ul class="chips light">{p.tehnologije.map((t) => <li>{t}</li>)}</ul>
+              {(p.koda || p.demo) && (
+                <p class="project-links">
+                  {p.koda && <a href={p.koda} target="_blank" rel="noopener noreferrer"><Icon name="github" size={15} />Koda</a>}
+                  {p.demo && <a href={p.demo} target="_blank" rel="noopener noreferrer"><Icon name="external-link" size={15} />Demo</a>}
+                </p>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section id="kontakt" class="section">
+      <header class="sec-head">
+        <h2>Kontakt</h2>
+        <p>Imaš vprašanje, ponudbo za delo ali idejo za projekt? Piši mi.</p>
+      </header>
+      <form class="contact" id="contact-form" data-email={profil.email} novalidate>
+        <div class="fields">
+          <label class="field"><span class="f-ico"><Icon name="user" size={17} /></span><input name="ime" autocomplete="name" placeholder="Ime *" aria-label="Ime" required maxlength="100" /></label>
+          <label class="field"><span class="f-ico"><Icon name="mail" size={17} /></span><input name="email" type="email" autocomplete="email" placeholder="E-pošta *" aria-label="E-pošta" required maxlength="200" /></label>
+          <label class="field"><span class="f-ico"><Icon name="pencil" size={17} /></span><input name="zadeva" placeholder="Zadeva *" aria-label="Zadeva" required maxlength="150" /></label>
+        </div>
+        <label class="field area-field"><textarea name="sporocilo" placeholder="Sporočilo *" aria-label="Sporočilo" required maxlength="5000" rows="7"></textarea></label>
+        <div class="form-end">
+          <button class="btn btn-lg" type="submit"><Icon name="send" size={17} />Pošlji sporočilo</button>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <h3 class="sub-title">Ali pa …</h3>
+      <div class="channels">
+        <a class="channel" href={`mailto:${profil.email}`}><span class="ch-ico"><Icon name="mail" size={22} /></span><span><b>E-pošta</b><small>{profil.email}</small></span></a>
+        {povezave.map((p) => (
+          <a class="channel" href={p.url} target="_blank" rel="noopener noreferrer"><span class="ch-ico"><Icon name={p.ikona} size={22} /></span><span><b>{p.ime}</b><small>@{p.uporabnik}</small></span></a>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <script src="../scripts/main.js"></script>
+</Base>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <clipPath id="hr-clip">
+      <circle cx="50" cy="50" r="50" />
+    </clipPath>
+    <clipPath id="hr-shield">
+      <path d="M35,37 H65 V58 C65,68 58,72.5 50,74 C42,72.5 35,68 35,58 Z" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#hr-clip)">
+    <rect width="100" height="33.4" fill="#FF0000" />
+    <rect y="33.3" width="100" height="33.4" fill="#FFFFFF" />
+    <rect y="66.6" width="100" height="33.4" fill="#171796" />
+    
+    <polygon points="35,37 35,31 38,29 41,31 41,37" fill="#309EE2" stroke="#FFFFFF" stroke-width="0.4" />
+    <polygon points="41,37 41,30.5 44,28.5 47,30.5 47,37" fill="#171796" stroke="#FFFFFF" stroke-width="0.4" />
+    <polygon points="47,37 47,30 50,28 53,30 53,37" fill="#309EE2" stroke="#FFFFFF" stroke-width="0.4" />
+    <polygon points="53,37 53,30.5 56,28.5 59,30.5 59,37" fill="#171796" stroke="#FFFFFF" stroke-width="0.4" />
+    <polygon points="59,37 59,31 62,29 65,31 65,37" fill="#309EE2" stroke="#FFFFFF" stroke-width="0.4" />
+    
+    <circle cx="38" cy="32.5" r="0.9" fill="#FCD116" />
+    <path d="M36.8,34.4 Q38,35.6 39.2,34.4" fill="none" stroke="#FFFFFF" stroke-width="0.7" />
+    <rect x="41.5" y="32" width="5" height="1.1" fill="#FF0000" />
+    <rect x="41.5" y="34.2" width="5" height="1.1" fill="#FF0000" />
+    <circle cx="48.8" cy="31.8" r="0.8" fill="#FCD116" />
+    <circle cx="51.2" cy="31.8" r="0.8" fill="#FCD116" />
+    <circle cx="50" cy="34.2" r="0.8" fill="#FCD116" />
+    <ellipse cx="56" cy="33.5" rx="1.6" ry="1.1" fill="#FCD116" />
+    <rect x="59.5" y="32.7" width="5" height="1.8" fill="#FF0000" />
+    <line x1="59.5" y1="32.7" x2="64.5" y2="32.7" stroke="#FFFFFF" stroke-width="0.5" />
+    <line x1="59.5" y1="34.5" x2="64.5" y2="34.5" stroke="#FFFFFF" stroke-width="0.5" />
+    <circle cx="62" cy="31.1" r="0.7" fill="#FCD116" />
+    
+    <g clip-path="url(#hr-shield)">
+      <rect x="35" y="37" width="30" height="37" fill="#FFFFFF" />
+      <rect x="35" y="37" width="6" height="7.4" fill="#FF0000" />
+      <rect x="47" y="37" width="6" height="7.4" fill="#FF0000" />
+      <rect x="59" y="37" width="6" height="7.4" fill="#FF0000" />
+      <rect x="41" y="44.4" width="6" height="7.4" fill="#FF0000" />
+      <rect x="53" y="44.4" width="6" height="7.4" fill="#FF0000" />
+      <rect x="35" y="51.8" width="6" height="7.4" fill="#FF0000" />
+      <rect x="47" y="51.8" width="6" height="7.4" fill="#FF0000" />
+      <rect x="59" y="51.8" width="6" height="7.4" fill="#FF0000" />
+      <rect x="41" y="59.2" width="6" height="7.4" fill="#FF0000" />
+      <rect x="53" y="59.2" width="6" height="7.4" fill="#FF0000" />
+      <rect x="35" y="66.6" width="6" height="7.4" fill="#FF0000" />
+      <rect x="47" y="66.6" width="6" height="7.4" fill="#FF0000" />
+      <rect x="59" y="66.6" width="6" height="7.4" fill="#FF0000" />
+    </g>
+    <path d="M35,37 H65 V58 C65,68 58,72.5 50,74 C42,72.5 35,68 35,58 Z" fill="none" stroke="#171796" stroke-width="0.6" />
+  </g>
+  <circle cx="50" cy="50" r="49" fill="none" stroke="#d6dbe3" stroke-width="2" />
+</svg>

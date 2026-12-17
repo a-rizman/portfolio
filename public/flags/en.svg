@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <clipPath id="gb-clip">
+      <circle cx="50" cy="50" r="50" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#gb-clip)">
+    <rect width="100" height="100" fill="#012169" />
+    <path d="M0,0 L100,100 M100,0 L0,100" stroke="#FFFFFF" stroke-width="20" />
+    <path d="M-2.1,2.1 L47.9,52.1 M52.1,47.9 L102.1,97.9 M97.9,-2.1 L47.9,47.9 M2.1,102.1 L52.1,52.1" stroke="#C8102E" stroke-width="6" />
+    <path d="M50,0 V100 M0,50 H100" stroke="#FFFFFF" stroke-width="28" />
+    <path d="M50,0 V100 M0,50 H100" stroke="#C8102E" stroke-width="16" />
+  </g>
+  <circle cx="50" cy="50" r="49" fill="none" stroke="#d6dbe3" stroke-width="2" />
+</svg>

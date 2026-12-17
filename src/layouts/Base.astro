@@ -1,0 +1,44 @@
+---
+import '@fontsource-variable/ibm-plex-sans';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/global.css';
+import { profil, povezave } from '../data/profil.js';
+
+const polnoIme = `${profil.ime} ${profil.priimek}`;
+const title = `${polnoIme} · CV in portfolio`;
+const description = profil.povzetek[0];
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: polnoIme,
+  jobTitle: profil.vloga,
+  url: canonical.href,
+  sameAs: povezave.map((p) => p.url),
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Univerza v Mariboru, FERI' },
+};
+---
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={polnoIme} />
+    <meta name="theme-color" content="#1c2127" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="sl_SI" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
