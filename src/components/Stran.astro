@@ -20,6 +20,11 @@ const ikone = ['user', 'graduation-cap', 'briefcase-business', 'wrench', 'folder
 const nav = ids.map((id, i) => ({ id, label: t.nav[i], ikona: ikone[i] }));
 const polnoIme = `${profil.ime} ${profil.priimek}`;
 const inicialke = `${profil.ime[0]}${profil.priimek[0]}`;
+// veščine v skupini po ravni, najprej aktivno
+type Raven = keyof typeof t.ravni;
+const ravni = Object.keys(t.ravni) as Raven[];
+const poRavni = <T extends { raven: string }>(seznam: T[]) =>
+  [...seznam].sort((a, b) => ravni.indexOf(a.raven as Raven) - ravni.indexOf(b.raven as Raven));
 const kategorije = [...new Set(projekti.map((p) => p.kategorija))];
 const leto = new Date().getFullYear();
 
@@ -130,17 +135,21 @@ const polja: Polje[] = [
         ))}
       </div>
 
+      <!-- legenda ravni -->
+      <ul class="legend">
+        {ravni.map((r) => <li><span class={`level level-${r}`}>{t.ravni[r][0]}</span>{t.ravni[r][1]}</li>)}
+      </ul>
+
       {vescine.map((g) => (
         <div class="skill-block">
           <h3 class="sub-title">{g.naslov}</h3>
           <div class="skills">
-            {g.seznam.map((s) => (
+            {poRavni(g.seznam).map((s) => (
               <div class="skill">
-                <span class="skill-ico">{s.ikona ? <Icon name={s.ikona} size={24} brand /> : <b>{s.kratica}</b>}</span>
+                <span class="skill-ico">{s.ikona ? <Icon name={s.ikona} size={24} brand class={`ico-${s.ikona}`} /> : <b>{s.kratica}</b>}</span>
                 <div class="skill-body">
-                  <div class="skill-top"><span class="skill-name">{s.ime}</span><span class="pct">{s.raven}%</span></div>
-                  <progress class="bar" max="100" value={s.raven} aria-label={`${s.ime}: ${s.raven} %`}>{s.raven}%</progress>
-                  <p class="skill-meta"><b>{s.leta}</b> {t.letIzkusenj} · {s.opis}</p>
+                  <div class="skill-top"><span class="skill-name">{s.ime}</span><span class={`level level-${s.raven}`}>{t.ravni[s.raven as Raven][0]}</span></div>
+                  <p class="skill-meta">{s.opis}</p>
                 </div>
               </div>
             ))}

@@ -97,35 +97,37 @@ export const podrocja = [
   { naziv: 'Strojna oprema in elektronika', opis: 'Sestavljanje računalnikov in strežnikov, spajkanje komponent ter testiranje elektronskih modulov in krmilnikov.', ikona: 'cpu' },
 ];
 
+// raven: 'aktivno', 'projekti' ali 'osnove', razlaga je v besedila.js
+// \u2011 je vezaj ki se ne prelomi v novo vrsto
 export const vescine = [
   // Podatkovne baze
   {
     naslov: 'Podatkovne baze',
     seznam: [
-      { ime: 'MySQL', ikona: 'mysql', raven: 75, leta: '3+', opis: 'Načrtovanje shem, SQL poizvedbe in optimizacija.' },
-      { ime: 'PostgreSQL', ikona: 'postgresql', raven: 65, leta: '1+', opis: 'Relacijske baze, poizvedbe in pogledi.' },
-      { ime: 'MongoDB', ikona: 'mongodb', raven: 55, leta: '1+', opis: 'Dokumentne (NoSQL) baze in agregacije.' },
+      { ime: 'MySQL', ikona: 'mysql', raven: 'aktivno', opis: 'Modeliranje shem in SQL\u2011poizvedbe (študij)' },
+      { ime: 'PostgreSQL', ikona: 'postgresql', raven: 'projekti', opis: 'Relacijske baze, poizvedbe in pogledi (študijski projekti)' },
+      { ime: 'MongoDB', ikona: 'mongodb', raven: 'osnove', opis: 'Dokumentne baze in osnovne poizvedbe' },
     ],
   },
   // Sistemi in orodja
   {
     naslov: 'Sistemi in orodja',
     seznam: [
-      { ime: 'Linux', ikona: 'linux', raven: 65, leta: '3+', opis: 'Delo v terminalu, upravljanje strežnikov in storitev.' },
-      { ime: 'Docker', ikona: 'docker', raven: 50, leta: '1+', opis: 'Kontejnerji za razvoj in postavitev aplikacij.' },
-      { ime: 'Windows Server', ikona: '', kratica: 'WS', raven: 50, leta: '1+', opis: 'Namestitev in konfiguracija strežnika.' },
-      { ime: 'Git', ikona: 'git', raven: 65, leta: '2+', opis: 'Verzioniranje, veje in delo na GitHubu.' },
+      { ime: 'Git', ikona: 'git', raven: 'aktivno', opis: 'Nadzor različic kode in delo na GitHubu' },
+      { ime: 'Linux', ikona: 'linux', raven: 'projekti', opis: 'Delo v terminalu in osnovno upravljanje strežnikov' },
+      { ime: 'Docker', ikona: 'docker', raven: 'osnove', opis: 'Kontejnerji za razvojna okolja' },
+      { ime: 'Windows Server', ikona: '', kratica: 'WS', raven: 'osnove', opis: 'Namestitev strežnika po navodilih (praksa)' },
     ],
   },
   // Programiranje in splet
   {
     naslov: 'Programiranje in splet',
     seznam: [
-      { ime: 'C#', ikona: '', kratica: 'C#', raven: 65, leta: '2+', opis: 'Aplikacije v .NET in objektno programiranje.' },
-      { ime: 'Python', ikona: 'python', raven: 60, leta: '2+', opis: 'Skripte, avtomatizacija in obdelava podatkov.' },
-      { ime: 'REST API', ikona: '', kratica: 'API', raven: 55, leta: '1+', opis: 'Izdelava in uporaba REST vmesnikov.' },
-      { ime: 'HTML in CSS', ikona: 'html5', raven: 80, leta: '4+', opis: 'Odzivne in pregledne spletne strani.' },
-      { ime: 'JavaScript', ikona: 'javascript', raven: 65, leta: '3+', opis: 'Interaktivnost in delo z API-ji.' },
+      { ime: 'HTML in CSS', ikona: 'html5', raven: 'aktivno', opis: 'Odzivne spletne strani (osebni portfolio)' },
+      { ime: 'C#', ikona: '', kratica: 'C#', raven: 'projekti', opis: 'Objektno programiranje v ogrodju .NET (študijski projekti)' },
+      { ime: 'JavaScript', ikona: 'javascript', raven: 'projekti', opis: 'Interaktivnost spletnih strani brez zunanjih knjižnic' },
+      { ime: 'Python', ikona: 'python', raven: 'osnove', opis: 'Skripte in obdelava podatkov' },
+      { ime: 'REST API', ikona: '', kratica: 'API', raven: 'osnove', opis: 'Uporaba in osnovna izdelava vmesnikov' },
     ],
   },
 ];

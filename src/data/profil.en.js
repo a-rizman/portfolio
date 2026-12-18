@@ -93,30 +93,30 @@ export const vescine = [
   {
     naslov: 'Databases',
     seznam: [
-      { ime: 'MySQL', ikona: 'mysql', raven: 75, leta: '3+', opis: 'Schema design, SQL queries and optimisation.' },
-      { ime: 'PostgreSQL', ikona: 'postgresql', raven: 65, leta: '1+', opis: 'Relational databases, queries and views.' },
-      { ime: 'MongoDB', ikona: 'mongodb', raven: 55, leta: '1+', opis: 'Document (NoSQL) databases and aggregations.' },
+      { ime: 'MySQL', ikona: 'mysql', raven: 'aktivno', opis: 'Schema modelling and SQL queries (studies)' },
+      { ime: 'PostgreSQL', ikona: 'postgresql', raven: 'projekti', opis: 'Relational databases, queries and views (university projects)' },
+      { ime: 'MongoDB', ikona: 'mongodb', raven: 'osnove', opis: 'Document databases and basic queries' },
     ],
   },
   // Sistemi in orodja
   {
     naslov: 'Systems and tools',
     seznam: [
-      { ime: 'Linux', ikona: 'linux', raven: 65, leta: '3+', opis: 'Command line work, managing servers and services.' },
-      { ime: 'Docker', ikona: 'docker', raven: 50, leta: '1+', opis: 'Containers for developing and deploying applications.' },
-      { ime: 'Windows Server', ikona: '', kratica: 'WS', raven: 50, leta: '1+', opis: 'Server installation and configuration.' },
-      { ime: 'Git', ikona: 'git', raven: 65, leta: '2+', opis: 'Version control, branching and working on GitHub.' },
+      { ime: 'Git', ikona: 'git', raven: 'aktivno', opis: 'Version control and working on GitHub' },
+      { ime: 'Linux', ikona: 'linux', raven: 'projekti', opis: 'Command line and basic server administration' },
+      { ime: 'Docker', ikona: 'docker', raven: 'osnove', opis: 'Containers for development environments' },
+      { ime: 'Windows Server', ikona: '', kratica: 'WS', raven: 'osnove', opis: 'Server installation following guidelines (internship)' },
     ],
   },
   // Programiranje in splet
   {
     naslov: 'Programming and web',
     seznam: [
-      { ime: 'C#', ikona: '', kratica: 'C#', raven: 65, leta: '2+', opis: '.NET applications and object-oriented programming.' },
-      { ime: 'Python', ikona: 'python', raven: 60, leta: '2+', opis: 'Scripting, automation and data processing.' },
-      { ime: 'REST API', ikona: '', kratica: 'API', raven: 55, leta: '1+', opis: 'Building and consuming REST APIs.' },
-      { ime: 'HTML and CSS', ikona: 'html5', raven: 80, leta: '4+', opis: 'Responsive and well-structured websites.' },
-      { ime: 'JavaScript', ikona: 'javascript', raven: 65, leta: '3+', opis: 'Interactivity and working with APIs.' },
+      { ime: 'HTML and CSS', ikona: 'html5', raven: 'aktivno', opis: 'Responsive websites (personal portfolio)' },
+      { ime: 'C#', ikona: '', kratica: 'C#', raven: 'projekti', opis: 'Object-oriented programming in .NET (university projects)' },
+      { ime: 'JavaScript', ikona: 'javascript', raven: 'projekti', opis: 'Website interactivity without external libraries' },
+      { ime: 'Python', ikona: 'python', raven: 'osnove', opis: 'Scripting and data processing' },
+      { ime: 'REST API', ikona: '', kratica: 'API', raven: 'osnove', opis: 'Using and building basic APIs' },
     ],
   },
 ];

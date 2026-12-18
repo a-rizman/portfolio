@@ -93,30 +93,30 @@ export const vescine = [
   {
     naslov: 'Baze podataka',
     seznam: [
-      { ime: 'MySQL', ikona: 'mysql', raven: 75, leta: '3+', opis: 'Dizajn shema, SQL upiti i optimizacija.' },
-      { ime: 'PostgreSQL', ikona: 'postgresql', raven: 65, leta: '1+', opis: 'Relacijske baze, upiti i pogledi.' },
-      { ime: 'MongoDB', ikona: 'mongodb', raven: 55, leta: '1+', opis: 'Dokumentne (NoSQL) baze i agregacije.' },
+      { ime: 'MySQL', ikona: 'mysql', raven: 'aktivno', opis: 'Modeliranje shema i SQL\u2011upiti (studij)' },
+      { ime: 'PostgreSQL', ikona: 'postgresql', raven: 'projekti', opis: 'Relacijske baze, upiti i pogledi (studijski projekti)' },
+      { ime: 'MongoDB', ikona: 'mongodb', raven: 'osnove', opis: 'Dokumentne baze i osnovni upiti' },
     ],
   },
   // Sistemi in orodja
   {
     naslov: 'Sustavi i alati',
     seznam: [
-      { ime: 'Linux', ikona: 'linux', raven: 65, leta: '3+', opis: 'Rad u terminalu, upravljanje poslužiteljima i servisima.' },
-      { ime: 'Docker', ikona: 'docker', raven: 50, leta: '1+', opis: 'Kontejneri za razvoj i postavljanje aplikacija.' },
-      { ime: 'Windows Server', ikona: '', kratica: 'WS', raven: 50, leta: '1+', opis: 'Instalacija i konfiguracija poslužitelja.' },
-      { ime: 'Git', ikona: 'git', raven: 65, leta: '2+', opis: 'Verzioniranje, grane i rad na GitHubu.' },
+      { ime: 'Git', ikona: 'git', raven: 'aktivno', opis: 'Kontrola verzija koda i rad na GitHubu' },
+      { ime: 'Linux', ikona: 'linux', raven: 'projekti', opis: 'Rad u terminalu i osnovno upravljanje poslužiteljima' },
+      { ime: 'Docker', ikona: 'docker', raven: 'osnove', opis: 'Kontejneri za razvojna okruženja' },
+      { ime: 'Windows Server', ikona: '', kratica: 'WS', raven: 'osnove', opis: 'Instalacija poslužitelja prema uputama (praksa)' },
     ],
   },
   // Programiranje in splet
   {
     naslov: 'Programiranje i web',
     seznam: [
-      { ime: 'C#', ikona: '', kratica: 'C#', raven: 65, leta: '2+', opis: 'Aplikacije u .NET-u i objektno programiranje.' },
-      { ime: 'Python', ikona: 'python', raven: 60, leta: '2+', opis: 'Skripte, automatizacija i obrada podataka.' },
-      { ime: 'REST API', ikona: '', kratica: 'API', raven: 55, leta: '1+', opis: 'Izrada i korištenje REST sučelja.' },
-      { ime: 'HTML i CSS', ikona: 'html5', raven: 80, leta: '4+', opis: 'Responzivne i pregledne web stranice.' },
-      { ime: 'JavaScript', ikona: 'javascript', raven: 65, leta: '3+', opis: 'Interaktivnost i rad s API-jima.' },
+      { ime: 'HTML i CSS', ikona: 'html5', raven: 'aktivno', opis: 'Responzivne web\u2011stranice (osobni portfolio)' },
+      { ime: 'C#', ikona: '', kratica: 'C#', raven: 'projekti', opis: 'Objektno programiranje u .NET-u (studijski projekti)' },
+      { ime: 'JavaScript', ikona: 'javascript', raven: 'projekti', opis: 'Interaktivnost web-stranica bez vanjskih knjižnica' },
+      { ime: 'Python', ikona: 'python', raven: 'osnove', opis: 'Skripte i obrada podataka' },
+      { ime: 'REST API', ikona: '', kratica: 'API', raven: 'osnove', opis: 'Korištenje i osnovna izrada programskih sučelja' },
     ],
   },
 ];
