@@ -12,9 +12,9 @@ export const profil = {
   // cv: pdf daj v public/cv/ in vpiši pot npr '/cv/Aleks-CV.pdf', če je prazno ni gumba
   cv: '',
   povzetek: [
-    'Sem Aleks, študent 3. letnika Informatike in tehnologij komuniciranja na FERI v Mariboru. Zanimajo me podatkovne baze, informacijski sistemi in telekomunikacije.',
-    'Najraje se lotim praktičnega dela, od SQL in NoSQL baz (MySQL, PostgreSQL, MongoDB) do Linuxa, Dockerja in programiranja v C#, Pythonu ter spletnih tehnologijah. Rad razumem, kako sistemi delujejo skupaj, in se sproti učim novih tehnologij.',
-    'Ko ne programiram, se ukvarjam s 3D tiskom. Trenutno sem odprt za študentsko delo ali prakso v IT, kjer bi znanje prenesel v prakso in pridobil čim več izkušenj.',
+    'Sem Aleks, študent 3. letnika informatike in tehnologij komuniciranja na FERI v Mariboru. Osredotočam se na podatkovne baze, informacijske sisteme in telekomunikacije.',
+    'Najbolj me veseli delo na konkretnih rešitvah – od SQL in NoSQL baz (MySQL, PostgreSQL, MongoDB) do Linuxa, Dockerja, programiranja v jezikih C# in Python ter dela s spletnimi tehnologijami. Zanima me, kako posamezni deli sistema delujejo kot celota, pri tem pa sproti osvajam nove tehnologije.',
+  'V prostem času se ukvarjam s 3D tiskom. Trenutno iščem študentsko delo ali prakso na področju IT, kjer lahko s praktičnim pristopom ter razumevanjem strojne in programske opreme prispevam k vašim projektom.',
   ],
 };
 
@@ -27,24 +27,24 @@ export const povezave = [
 export const izobrazba = [
   {
     // Fakulteta
-    naziv: 'Dodiplomski študij Informatike in tehnologij komuniciranja (VS)',
+    naziv: 'Dodiplomski študij informatike in tehnologij komuniciranja (VS)',
     ustanova: 'Fakulteta za elektrotehniko, računalništvo in informatiko, UM',
     kraj: 'Maribor',
-    od: 'Okt 2024',
-    do: 'Sedaj',
-    opis: 'Visokošolski strokovni študij, trenutno 3. letnik na smeri Sistemska podpora informatiki in tehnologijam komuniciranja. Usmeritev pokriva operacijske sisteme, strežnike, računalniška omrežja in podatkovne baze.',
+    od: 'okt. 2024',
+    do: 'sedaj',
+    opis: 'Visokošolski strokovni študij, trenutno 3. letnik na smeri sistemska podpora informatiki in tehnologijam komuniciranja. Usmeritev obsega operacijske sisteme, strežnike, računalniška omrežja in podatkovne baze.',
     oznake: ['sistemska podpora', 'strežniki', 'omrežja', 'podatkovne baze'],
     ikona: 'graduation-cap',
     logo: '',
   },
   {
     // Srednja šola
-    naziv: 'Tehnik Računalništva',
+    naziv: 'Tehnik računalništva',
     ustanova: 'Elektro in računalniška šola',
     kraj: 'Ptuj',
-    od: 'Sep 2020',
-    do: 'Jun 2024',
-    opis: 'Srednješolsko izobraževanje na področju računalništva. Program je pokrival operacijske sisteme (Linux), podatkovne baze (MySQL), spletne tehnologije (HTML, CSS, JavaScript) in osnove programiranja v C++.',
+    od: 'sept. 2020',
+    do: 'jun. 2024',
+    opis: 'Srednješolsko izobraževanje na področju računalništva. Program je vključeval operacijske sisteme (Linux), podatkovne baze (MySQL), spletne tehnologije (HTML, CSS, JavaScript) in osnove programiranja v jeziku C++.',
     oznake: ['Linux', 'MySQL', 'spletne tehnologije', 'C++'],
     ikona: 'school',
     logo: '',
@@ -57,9 +57,15 @@ export const izkusnje = [
     naziv: 'Asistent pri sestavljanju in testiranju elektronike',
     podjetje: 'Emitter Electronics',
     kraj: 'Maribor',
-    od: 'Jul 2024',
-    do: 'Avg 2026',
-    opis: 'Študentsko delo (800+ ur), osredotočeno na praktično elektroniko in testiranje. Pregledoval, sestavljal in testiral sem elektronske module in krmilne enote za gasilska in specialna vozila ter druge elektronske krmilnike in komponente.',
+    od: 'jul. 2024',
+    do: 'avg. 2026',
+    opis: 'Študentsko delo (800+ ur) pri serijskem sestavljanju in testiranju elektronskih modulov ter krmilnih enot za gasilska in specialna vozila.',
+    // tocke pod opisom
+    tocke: [
+      'Sestavljanje in spajkanje elektronskih komponent na vezja po načrtu.',
+      'Nalaganje vnaprej pripravljene vdelane programske opreme (firmware) na enote.',
+      'Vizualni pregled, kontrola kakovosti in funkcionalno testiranje po navodilih z multimetrom in na testnih mizah.',
+    ],
     oznake: ['elektronika', 'testiranje strojne opreme', 'kontrola kakovosti'],
     logo: '/logos/emitter.svg',
     ikona: 'briefcase-business',
@@ -69,9 +75,14 @@ export const izkusnje = [
     naziv: 'Praktikant na področju IT',
     podjetje: 'Trace Solutions',
     kraj: 'Ormož',
-    od: 'Maj 2023',
-    do: 'Jun 2023',
-    opis: 'Srednješolska praksa, osredotočena na praktično IT delo. Sestavljal sem računalniško strojno opremo in strežnik, nameščal in konfiguriral Windows ter Windows Server in urejal spletno stran.',
+    od: 'maj 2023',
+    do: 'jun. 2023',
+    opis: 'Srednješolska praksa na področju IT, ki je zajemala pripravo strojne opreme, nameščanje sistemov in urejanje spletne strani.',
+    tocke: [
+      'Sestavljanje računalniške strojne opreme in strežnika ter sodelovanje pri namestitvi v strežniško omaro (rack) skupaj z enoto UPS.',
+      'Nameščanje operacijskih sistemov Windows, Windows Server (po navodilih) in pisarniških programov ter osnovna nastavitev omrežja.',
+      'Urejanje spletnih strani in besedil v sistemu WordPress, dodajanje slik ter posodabljanje vtičnikov.',
+    ],
     oznake: ['računalniška strojna oprema', 'Windows', 'Windows Server', 'urejanje spletnih strani', 'WordPress'],
     logo: '/logos/traceis.svg',
     ikona: 'briefcase-business',
@@ -80,10 +91,10 @@ export const izkusnje = [
 
 // Področja pod veščinami
 export const podrocja = [
-  { naziv: 'Podatkovne baze', opis: 'Delo z relacijskimi in NoSQL bazami (MySQL, PostgreSQL, MongoDB), od načrtovanja shem do poizvedb.', ikona: 'database' },
-  { naziv: 'Linux in strežniki', opis: 'Postavitev in vzdrževanje strežnikov, Linux, Docker ter Windows Server.', ikona: 'server' },
-  { naziv: 'Programiranje', opis: 'C#, Python in spletne tehnologije, od vmesnika do zaledja.', ikona: 'code-xml' },
-  { naziv: 'Strojna oprema in elektronika', opis: 'Sestavljanje računalnikov in strežnikov ter testiranje elektronskih modulov in krmilnikov.', ikona: 'cpu' },
+  { naziv: 'Podatkovne baze', opis: 'Delo z relacijskimi (SQL) in NoSQL bazami (MySQL, PostgreSQL, MongoDB), od načrtovanja shem do poizvedb.', ikona: 'database' },
+  { naziv: 'Linux in strežniki', opis: 'Postavitev in upravljanje strežnikov (Linux, Windows Server) ter delo s kontejnerji (Docker).', ikona: 'server' },
+  { naziv: 'Programiranje', opis: 'Razvoj v jezikih C# in Python ter delo s spletnimi tehnologijami, od vmesnika do zaledja.', ikona: 'code-xml' },
+  { naziv: 'Strojna oprema in elektronika', opis: 'Sestavljanje računalnikov in strežnikov, spajkanje komponent ter testiranje elektronskih modulov in krmilnikov.', ikona: 'cpu' },
 ];
 
 export const vescine = [
@@ -121,9 +132,9 @@ export const vescine = [
 
 // Jeziki
 export const jeziki = [
-  { jezik: 'Slovenščina', raven: 'Materni jezik', opis: 'Naravni govorec, odlično ustno in pisno sporazumevanje.', zastava: '/flags/si.svg' },
-  { jezik: 'Angleščina', raven: 'Delovno znanje', opis: 'Razumevanje tehnične dokumentacije ter osnovno ustno in pisno sporazumevanje pri delu.', zastava: '/flags/en.svg' },
-  { jezik: 'Hrvaščina', raven: 'Osnovno', opis: 'Osnovno razumevanje in sporazumevanje.', zastava: '/flags/hr.svg' },
+  { jezik: 'Slovenščina', raven: 'Materni jezik', opis: 'Odlično ustno in pisno sporazumevanje.', zastava: '/flags/si.svg' },
+  { jezik: 'Angleščina', raven: 'B1', opis: 'Razumevanje tehnične dokumentacije ter osnovno ustno in pisno sporazumevanje pri delu.', zastava: '/flags/en.svg' },
+  { jezik: 'Hrvaščina', raven: 'A2', opis: 'Razumevanje vsakdanjega govora in preprosto sporazumevanje.', zastava: '/flags/hr.svg' },
 ];
 
 // Projekti, kategorija je za filtre (lahko si jo izmislis), slika ni obvezna
@@ -132,7 +143,7 @@ export const projekti = [
     naslov: 'Osebni portfolio',
     kategorija: 'Splet',
     leto: '2026',
-    opis: 'Moja osebna spletna stran s predstavitvijo, izkušnjami in projekti. Statična, hitra in brez zunanjih odvisnosti.',
+    opis: 'Moja osebna spletna stran s predstavitvijo, izkušnjami in projekti. Statična, hitra in z minimalnim JavaScriptom brez zunanjih knjižnic v brskalniku.',
     tehnologije: ['Astro', 'CSS', 'JavaScript'],
     koda: 'https://github.com/a-rizman/portfolio',
     demo: '',

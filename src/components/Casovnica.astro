@@ -12,6 +12,7 @@ interface Vnos {
   od: string;
   do: string;
   opis: string;
+  tocke?: string[];
   oznake: string[];
   ikona: string;
   logo?: string;
@@ -33,6 +34,7 @@ const { seznam } = Astro.props;
         </div>
         <p class="meta"><span><Icon name="building-2" size={14} />{e.ustanova ?? e.podjetje}</span><span><Icon name="map-pin" size={14} />{e.kraj}</span></p>
         <p class="desc">{e.opis}</p>
+        {e.tocke && <ul class="points">{e.tocke.map((o) => <li>{o}</li>)}</ul>}
         <ul class="chips">{e.oznake.map((o) => <li>{o}</li>)}</ul>
       </div>
     </li>
