@@ -134,7 +134,7 @@ export const projekti = [
     leto: '2026',
     opis: 'Moja osebna spletna stran s predstavitvijo, izkušnjami in projekti. Statična, hitra in brez zunanjih odvisnosti.',
     tehnologije: ['Astro', 'CSS', 'JavaScript'],
-    koda: 'https://github.com/a-rizman',
+    koda: 'https://github.com/a-rizman/portfolio',
     demo: '',
     slika: '/projects/portfolio.webp',
     ikona: 'globe',
