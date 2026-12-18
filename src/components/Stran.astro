@@ -213,6 +213,7 @@ const polja: Polje[] = [
         <label class="field area-field" data-obvezno={t.obvezno}><textarea name="sporocilo" placeholder={`${t.sporocilo} *`} aria-label={t.sporocilo} required maxlength="5000" rows="7"></textarea></label>
         <div class="form-end">
           <button class="btn btn-lg" type="submit"><Icon name="send" size={17} />{t.poslji}</button>
+          <p class="form-note">{t.opomba}</p>
           <p class="form-msg" role="status" aria-live="polite"></p>
         </div>
       </form>
