@@ -1,6 +1,22 @@
 ---
 // časovnica za izobrazbo in izkušnje
 import Icon from './Icon.astro';
+import { pot } from '../data/pot.js';
+
+// kaj ima en vnos v izobrazbi ali izkušnjah
+interface Vnos {
+  naziv: string;
+  ustanova?: string;
+  podjetje?: string;
+  kraj: string;
+  od: string;
+  do: string;
+  opis: string;
+  oznake: string[];
+  ikona: string;
+  logo?: string;
+}
+interface Props { seznam: Vnos[] }
 
 const { seznam } = Astro.props;
 ---
@@ -8,7 +24,7 @@ const { seznam } = Astro.props;
   {seznam.map((e) => (
     <li class="tl-item">
       {e.logo
-        ? <div class="tl-badge has-logo"><img src={e.logo} alt="" /></div>
+        ? <div class="tl-badge has-logo"><img src={pot(e.logo)} alt="" /></div>
         : <div class="tl-badge"><Icon name={e.ikona} size={24} /></div>}
       <div class="tl-body">
         <div class="tl-head">

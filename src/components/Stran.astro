@@ -5,7 +5,11 @@ import Icon from './Icon.astro';
 import Zastavice from './Zastavice.astro';
 import Casovnica from './Casovnica.astro';
 import { vsebina } from '../data/jeziki-strani.js';
+import { pot } from '../data/pot.js';
 import { besedila } from '../data/besedila.js';
+
+// jezik je sl, en ali hr
+interface Props { lang?: keyof typeof besedila }
 
 const { lang = 'sl' } = Astro.props;
 const { profil, povezave, izobrazba, izkusnje, podrocja, vescine, jeziki, projekti } = vsebina(lang);
@@ -20,7 +24,8 @@ const kategorije = [...new Set(projekti.map((p) => p.kategorija))];
 const leto = new Date().getFullYear();
 
 // polja v obrazcu
-const polja = [
+interface Polje { name: string; label: string; ikona: string; type?: 'text' | 'email'; autocomplete?: string; max: number }
+const polja: Polje[] = [
   { name: 'ime', label: t.ime, ikona: 'user', autocomplete: 'name', max: 100 },
   { name: 'email', label: t.eposta, ikona: 'mail', type: 'email', autocomplete: 'email', max: 200 },
   { name: 'zadeva', label: t.zadeva, ikona: 'pencil', max: 150 },
@@ -33,7 +38,7 @@ const polja = [
     <div class="who">
       <div class="photo">
         {profil.slika
-          ? <img src={profil.slika} alt={polnoIme} width="132" height="132" />
+          ? <img src={pot(profil.slika)} alt={polnoIme} width="132" height="132" />
           : <span aria-hidden="true">{inicialke}</span>}
       </div>
       <div class="who-text">
@@ -69,7 +74,7 @@ const polja = [
     <div class="side-foot">
       <Zastavice lang={lang} label={t.jezik} />
       {profil.cv && (
-        <a class="cv-btn" href={profil.cv} target="_blank" rel="noopener" download><Icon name="download" size={16} />{t.prenesiCv}</a>
+        <a class="cv-btn" href={pot(profil.cv)} target="_blank" rel="noopener" download><Icon name="download" size={16} />{t.prenesiCv}</a>
       )}
       <small class="copy">© {leto} {polnoIme}</small>
     </div>
@@ -148,7 +153,7 @@ const polja = [
         <div class="langs">
           {jeziki.map((j) => (
             <div class="lang">
-              <img class="lang-badge" src={j.zastava} alt="" width="40" height="40" />
+              <img class="lang-badge" src={pot(j.zastava)} alt="" width="40" height="40" />
               <div><p><b>{j.jezik}</b> <span class="muted">· {j.raven}</span></p><p class="muted small">{j.opis}</p></div>
             </div>
           ))}
@@ -174,7 +179,7 @@ const polja = [
         {projekti.map((p) => (
           <article class="project" data-cat={p.kategorija}>
             <div class="project-media">
-              {p.slika ? <img src={p.slika} alt="" loading="lazy" /> : <Icon name={p.ikona || 'folder-open'} size={40} />}
+              {p.slika ? <img src={pot(p.slika)} alt="" loading="lazy" /> : <Icon name={p.ikona || 'folder-open'} size={40} />}
             </div>
             <div class="project-body">
               <p class="project-cat">{p.kategorija} · {p.leto}</p>

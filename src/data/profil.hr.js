@@ -131,16 +131,4 @@ export const projekti = [
     slika: '/projects/portfolio.webp',
     ikona: 'globe',
   },
-  {
-    // TODO: zamenjaj z resničnim projektom
-    naslov: 'Projekt na fakultetu',
-    kategorija: 'Fakultet',
-    leto: '2025',
-    opis: 'Kratak opis projekta: koji problem rješava i koji je bio moj doprinos.',
-    tehnologije: ['Java', 'MySQL'],
-    koda: '',
-    demo: '',
-    slika: '',
-    ikona: 'graduation-cap',
-  },
 ];

@@ -9,8 +9,8 @@ export const profil = {
   lokacija: 'Maribor, Slovenija',
   // TODO slika: daj jo v public/ in vpiši pot npr '/profil.webp'
   slika: '',
-  // cv: pdf daj v public/cv/ in vpiši pot npr '/cv/Aleks-Rizman-CV.pdf', če je prazno ni gumba
-  cv: '/cv/TestniCV.pdf',
+  // cv: pdf daj v public/cv/ in vpiši pot npr '/cv/Aleks-CV.pdf', če je prazno ni gumba
+  cv: '',
   povzetek: [
     'Sem Aleks, študent 3. letnika Informatike in tehnologij komuniciranja na FERI v Mariboru. Zanimajo me podatkovne baze, informacijski sistemi in telekomunikacije.',
     'Najraje se lotim praktičnega dela, od SQL in NoSQL baz (MySQL, PostgreSQL, MongoDB) do Linuxa, Dockerja in programiranja v C#, Pythonu ter spletnih tehnologijah. Rad razumem, kako sistemi delujejo skupaj, in se sproti učim novih tehnologij.',
@@ -126,7 +126,7 @@ export const jeziki = [
   { jezik: 'Hrvaščina', raven: 'Osnovno', opis: 'Osnovno razumevanje in sporazumevanje.', zastava: '/flags/hr.svg' },
 ];
 
-// Projekti, kategorija je za filtre, slika ni obvezna
+// Projekti, kategorija je za filtre (lahko si jo izmislis), slika ni obvezna
 export const projekti = [
   {
     naslov: 'Osebni portfolio',
@@ -138,17 +138,5 @@ export const projekti = [
     demo: '',
     slika: '/projects/portfolio.webp',
     ikona: 'globe',
-  },
-  {
-    // TODO: zamenjaj z resničnim projektom
-    naslov: 'Projekt pri faksu',
-    kategorija: 'Faks',
-    leto: '2025',
-    opis: 'Kratek opis projekta: kakšen problem rešuje in kaj je bil tvoj prispevek.',
-    tehnologije: ['Java', 'MySQL'],
-    koda: '',
-    demo: '',
-    slika: '',
-    ikona: 'graduation-cap',
   },
 ];

@@ -1,9 +1,11 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// TODO: Domena po nakupi!
+// stran je na github pages: https://a-rizman.github.io/portfolio/
+// TODO: ko kupim domeno vpišem domeno v site in zbrišem base
 export default defineConfig({
-  site: 'https://www.example.com',
+  site: 'https://a-rizman.github.io',
+  base: '/portfolio',
   build: {
     // css v ločenih datotekah zaradi varnosti (CSP)
     inlineStylesheets: 'never',

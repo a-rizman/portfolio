@@ -21,6 +21,7 @@ Rabi Node.js 22 ali novejši.
 - `src/data/profil.en.js` in `profil.hr.js` ista vsebina v angleščini in hrvaščini
 - `src/data/besedila.js` gumbi, naslovi in sporočila za vsak jezik
 - `src/data/jeziki-strani.js` seznam jezikov strani in zastavic
+- `src/data/pot.js` doda `/portfolio` pred poti do slik in strani
 - `src/components/Stran.astro` cela stran
 - `src/components/Casovnica.astro` časovnica za izobrazbo in izkušnje
 - `src/components/Zastavice.astro` preklop jezika
@@ -30,7 +31,7 @@ Rabi Node.js 22 ali novejši.
 - `src/styles/global.css` izgled, barve so na vrhu
 - `src/scripts/main.js` meni, filtri projektov, obrazec
 - `public/` slike, logotipi, zastave, CV
-- `deploy/` nastavitve za nginx
+- `.github/workflows/deploy.yml` objava na GitHub Pages
 
 ## Jeziki
 
@@ -50,8 +51,12 @@ Na telefonu je pod glavo vrstica z zastavicami in gumbom ☰, ki odpre seznam ra
 
 ## Kontaktni obrazec
 
-Zaenkrat obrazec odpre program za e-pošto z že izpolnjenim sporočilom. Ko postavim svoj strežnik, bom dodal pravo pošiljanje.
+Stran nima strežnika, zato obrazec odpre program za e-pošto z že izpolnjenim sporočilom.
 
 ## Objava
 
-Stran bom gostil na svojem strežniku z nginx. Nastavitve z varnostnimi glavami so v `deploy/`, HTTPS pa dobim brezplačno s Certbot (Let's Encrypt). Na strani ni nobenih inline stilov ali skript, zato deluje s strogim CSP.
+Stran je na GitHub Pages: https://a-rizman.github.io/portfolio/
+
+Ob vsakem pushu na `main` jo GitHub Actions sam zgradi in objavi. V nastavitvah repozitorija je pod **Settings → Pages → Source** izbrano **GitHub Actions**.
+
+Ker je stran pod `/portfolio/`, je v `astro.config.mjs` nastavljen `base`. Ko kupim domeno, v `site` vpišem domeno, zbrišem `base`, dodam domeno pod **Settings → Pages → Custom domain** in pri ponudniku domene nastavim DNS.
