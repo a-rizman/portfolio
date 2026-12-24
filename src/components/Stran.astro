@@ -191,7 +191,7 @@ const polja: Polje[] = [
               {p.slika ? <img src={pot(p.slika)} alt="" loading="lazy" /> : <Icon name={p.ikona || 'folder-open'} size={40} />}
             </div>
             <div class="project-body">
-              <p class="project-cat">{p.kategorija} <span aria-hidden="true">·</span> {p.leto}</p>
+              <p class="project-cat">{p.kategorija}{p.leto && <> <span aria-hidden="true">·</span> {p.leto}</>}</p>
               <h3>{p.naslov}</h3>
               <p class="desc">{p.opis}</p>
               <ul class="chips light">{p.tehnologije.map((o) => <li>{o}</li>)}</ul>

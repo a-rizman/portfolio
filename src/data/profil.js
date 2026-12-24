@@ -434,4 +434,20 @@ export const projekti = [
     slika: '/projects/portfolio.webp',
     ikona: 'globe',
   },
+  {
+    naslov: { sl: 'Zasebna letalska družba', en: 'Private airline database', hr: 'Privatna zrakoplovna tvrtka' },
+    kategorija: { sl: 'Podatkovne baze', en: 'Databases', hr: 'Baze podataka' },
+    leto: '2026',
+    opis: {
+      sl: 'Študijski projekt pri predmetu Podatkovne baze 2. Baza za zasebno letalsko družbo v PostgreSQL z 10 tabelami in prožilci ter meritve, kako na hitrost vplivajo omejitve, indeksi in denormalizacija.',
+      en: 'University project for the Databases 2 course. A PostgreSQL database for a private airline with 10 tables and triggers, plus benchmarks of how constraints, indexes and denormalisation affect performance.',
+      hr: 'Studijski projekt iz kolegija Baze podataka 2. Baza za privatnu zrakoplovnu tvrtku u PostgreSQL-u s 10 tablica i okidačima te mjerenja kako ograničenja, indeksi i denormalizacija utječu na brzinu.',
+    },
+    tehnologije: ['PostgreSQL', 'SQL', 'pgAdmin'],
+    koda: 'https://github.com/a-rizman/private-airline-postgresql',
+    demo: '',
+    // del ER diagrama iz repozitorija
+    slika: '/projects/letalska-druzba.webp',
+    ikona: 'database',
+  },
 ];
