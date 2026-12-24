@@ -1,43 +1,30 @@
-# Moj portfolio
+# Portfolio
 
-Moja osebna CV in portfolio stran. Na njej je nekaj o meni, moja izobrazba, izkušnje, veščine, projekti in kontakt. Stran je v treh jezikih: slovensko, angleško in hrvaško.
+My personal CV and portfolio website. I'm a third-year student of Informatics and Communication Technologies at FERI, University of Maribor.
 
-Stran sem naredil z [Astro](https://astro.build). Je statična, kar pomeni da je hitra, nima baze ali prijave in jo lahko postavim na kateri koli strežnik. Pisave in ikone so vgrajene, tako da stran ne kliče nobenih zunanjih storitev.
+**Live site:** https://a-rizman.github.io/portfolio/
 
-## Zagon
+<p>
+  <img src="docs/screenshot-desktop.png" alt="Portfolio on desktop" width="72%" />
+  <img src="docs/screenshot-mobile.png" alt="Portfolio on mobile" width="22%" />
+</p>
 
-```bash
-npm install
-npm run dev       # razvoj na http://localhost:4321
-npm run build     # zgradi stran v dist/
-npm run preview   # predogled zgrajene strani
-```
+## About the project
 
-Rabi Node.js 22 ali novejši.
+The site shows my education, work experience, skills and projects on one page. It is available in Slovenian, English and Croatian. Projects can be filtered by category, and the contact form opens your email app with a prepared message.
 
-## Struktura
+## Technologies
 
-- `src/data/profil.js` vsa vsebina strani v vseh treh jezikih
-- `src/data/besedila.js` gumbi, naslovi in sporočila v vseh treh jezikih
-- `src/data/prevod.ts` iz vsebine vzame izbran jezik
-- `src/data/jeziki-strani.js` seznam jezikov strani in zastavic
-- `src/data/pot.js` doda `/portfolio` pred poti do slik in strani
-- `src/components/Stran.astro` cela stran
-- `src/components/Casovnica.astro` časovnica za izobrazbo in izkušnje
-- `src/components/Zastavice.astro` preklop jezika
-- `src/components/Icon.astro` ikone
-- `src/layouts/Base.astro` glava strani (naslov, opis, jeziki za iskalnike)
-- `src/pages/` strani `/`, `/en/` in `/hr/`
-- `src/styles/global.css` izgled, barve so na vrhu
-- `src/scripts/main.js` meni, filtri projektov, obrazec
-- `public/` slike, logotipi, zastave, CV
-- `.github/workflows/deploy.yml` objava na GitHub Pages
+- [Astro](https://astro.build) builds a static site, so it doesn't need a server or a database
+- HTML and CSS without a CSS framework
+- a small amount of plain JavaScript for the mobile menu, project filters and the contact form
+- TypeScript for checking the components
+- [Lucide](https://lucide.dev) and [Simple Icons](https://simpleicons.org) for icons, IBM Plex fonts (all self-hosted)
+- GitHub Actions and GitHub Pages for automatic deployment on every push to `main`
 
-## Jeziki
+## Translations
 
-Slovenska stran je na `/`, angleška na `/en/` in hrvaška na `/hr/`.
-
-Vsi prevodi so skupaj pri vsakem besedilu, tako da vse spremenim na enem mestu:
+All three languages are written next to each other in `src/data/profil.js` and `src/data/besedila.js`, so I only have to change things in one place:
 
 ```js
 opomba: {
@@ -47,28 +34,31 @@ opomba: {
 },
 ```
 
-Kar je v vseh jezikih enako (mail, povezave, slike, ikone, ravni veščin), je zapisano samo enkrat. Če kakšen prevod manjka, se build ustavi in izpiše kje.
+`src/data/prevod.ts` picks the right language for each page. If a translation is missing, the build stops and shows where.
 
-Nov jezik dodam v `jeziki-strani.js`, dopišem prevode v `profil.js` in `besedila.js`, naredim stran `src/pages/xx/index.astro` in jezik vpišem v `astro.config.mjs`.
+## Running locally
 
-## CV, logotipi in slike
+You need Node.js 22 or newer.
 
-- CV v PDF dam v `public/cv/` in pot vpišem v `profil.cv`. Če je prazno, gumba Prenesi CV ni.
-- Logotipe podjetij in šol dam v `public/logos/` in pot vpišem pri `logo`. Če logota ni, se pokaže ikona.
-- Slike projektov dam v `public/projects/`.
+```bash
+npm install
+npm run dev      # http://localhost:4321/portfolio/
+npm run build    # builds the site into dist/
+```
 
-## Meni na telefonu
+## Project structure
 
-Na telefonu je pod glavo vrstica z zastavicami in gumbom ☰, ki odpre seznam razdelkov. Na računalniku je meni v stranski vrstici.
+```
+src/
+  components/   page, timeline, language switch, icons
+  data/         content and translations
+  layouts/      page head and meta tags
+  pages/        /, /en/ and /hr/
+  scripts/      menu, filters and contact form
+  styles/       global.css
+public/         images, logos, flags and CV
+```
 
-## Kontaktni obrazec
+## Contact
 
-Stran nima strežnika, zato obrazec odpre program za e-pošto z že izpolnjenim sporočilom.
-
-## Objava
-
-Stran je na GitHub Pages: https://a-rizman.github.io/portfolio/
-
-Ob vsakem pushu na `main` jo GitHub Actions sam zgradi in objavi. V nastavitvah repozitorija je pod **Settings → Pages → Source** izbrano **GitHub Actions**.
-
-Ker je stran pod `/portfolio/`, je v `astro.config.mjs` nastavljen `base`. Ko kupim domeno, v `site` vpišem domeno, zbrišem `base`, dodam domeno pod **Settings → Pages → Custom domain** in pri ponudniku domene nastavim DNS.
+You can reach me through the [contact form](https://a-rizman.github.io/portfolio/en/#kontakt) on the site or on [GitHub](https://github.com/a-rizman).

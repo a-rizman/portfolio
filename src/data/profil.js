@@ -17,6 +17,12 @@ export const profil = {
   slika: '',
   // cv: pdf daj v public/cv/ in vpiši pot npr '/cv/Aleks-CV.pdf', če je prazno ni gumba
   cv: '',
+  // okvirček nad naslovom v uvodu, če je prazno ('') se ne pokaže
+  naVoljo: {
+    sl: 'Na voljo za študentsko delo, prakso in projekte',
+    en: 'Available for student work, internships and projects',
+    hr: 'Dostupan za studentski posao, praksu i projekte',
+  },
   povzetek: [
     {
       sl: 'Sem Aleks, študent 3. letnika informatike in tehnologij komuniciranja na FERI v Mariboru. Osredotočam se na podatkovne baze, informacijske sisteme in telekomunikacije.',

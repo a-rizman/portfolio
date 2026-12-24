@@ -111,6 +111,9 @@ main > * { max-width: 1400px; }
 .intro { padding-top: 7rem; min-height: 72vh; }
 .intro h1 { font-size: clamp(2.3rem, 4.5vw, 3.4rem); font-weight: 700; letter-spacing: -.02em; margin-bottom: 1.75rem; }
 .hl { color: var(--primary); }
+/* okvirček na voljo nad naslovom */
+.available { display: inline-flex; align-items: center; gap: .55rem; margin-bottom: 1.5rem; padding: .35rem .85rem; background: var(--card); border: 1px solid var(--line); border-radius: 1.2rem; font-size: .88rem; line-height: 1.4; color: var(--text); }
+.available .dot { flex: none; width: .5rem; height: .5rem; border-radius: 50%; background: #2e8b57; }
 .lead { font-size: clamp(1.05rem, 0.9rem + 0.35vw, 1.25rem); max-width: 80ch; }
 .lead + .lead { margin-top: 1rem; }
 .intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 2.25rem; }
@@ -266,6 +269,7 @@ main > * { max-width: 1400px; }
   main { margin-left: 0; }
   .section { padding: 3.25rem 0; }
   .intro { padding-top: 2.5rem; min-height: 0; }
+  .available { font-size: .82rem; }
   .round-links { margin-left: 0; }
   .timeline::before { left: 21px; top: 22px; }
   .tl-item { grid-template-columns: 44px 1fr; gap: .9rem; }

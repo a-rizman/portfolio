@@ -87,6 +87,7 @@ const polja: Polje[] = [
   <main id="vsebina">
     <!-- O MENI -->
     <section id="o-meni" class="section intro">
+      {profil.naVoljo && <p class="available"><span class="dot" aria-hidden="true"></span>{profil.naVoljo}</p>}
       <h1>{t.pozdrav} <span class="hl">{t.pozdravHl}</span>.</h1>
       {profil.povzetek.map((odst) => <p class="lead">{odst}</p>)}
       <div class="intro-actions">
