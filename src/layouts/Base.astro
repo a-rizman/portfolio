@@ -3,16 +3,16 @@ import '@fontsource-variable/ibm-plex-sans';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
-import { jezikiStrani, vsebina } from '../data/jeziki-strani.js';
-import { besedila } from '../data/besedila.js';
+import { jezikiStrani } from '../data/jeziki-strani.js';
+import { vsebina, besedilaZa, type Jezik } from '../data/prevod.ts';
 import { pot } from '../data/pot.js';
 
 // jezik pride iz strani, privzeto slovenščina
-interface Props { lang?: keyof typeof besedila }
+interface Props { lang?: Jezik }
 
 const { lang = 'sl' } = Astro.props;
 const { profil, povezave } = vsebina(lang);
-const t = besedila[lang];
+const t = besedilaZa(lang);
 const trenutni = jezikiStrani.find((j) => j.lang === lang) ?? jezikiStrani[0];
 
 const polnoIme = `${profil.ime} ${profil.priimek}`;

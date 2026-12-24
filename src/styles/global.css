@@ -139,6 +139,10 @@ main > * { max-width: 1400px; }
 }
 .date b { color: var(--ink); font-weight: 500; }
 .arrow { color: var(--gold); }
+/* datum in okvirček pod njim */
+.tl-when { display: flex; flex-direction: column; gap: .35rem; }
+.tl-when .date { justify-content: center; }
+.date-note { color: var(--ink); }
 .meta { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; color: var(--muted); font-size: .88rem; margin: .4rem 0 .9rem; }
 .meta span { display: inline-flex; align-items: center; gap: .35rem; }
 .desc { color: var(--text); }

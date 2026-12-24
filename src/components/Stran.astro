@@ -4,16 +4,15 @@ import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import Zastavice from './Zastavice.astro';
 import Casovnica from './Casovnica.astro';
-import { vsebina } from '../data/jeziki-strani.js';
+import { vsebina, besedilaZa, type Jezik } from '../data/prevod.ts';
 import { pot } from '../data/pot.js';
-import { besedila } from '../data/besedila.js';
 
 // jezik je sl, en ali hr
-interface Props { lang?: keyof typeof besedila }
+interface Props { lang?: Jezik }
 
 const { lang = 'sl' } = Astro.props;
 const { profil, povezave, izobrazba, izkusnje, podrocja, vescine, jeziki, projekti } = vsebina(lang);
-const t = besedila[lang];
+const t = besedilaZa(lang);
 
 const ids = ['o-meni', 'izobrazba', 'izkusnje', 'vescine', 'projekti', 'kontakt'];
 const ikone = ['user', 'graduation-cap', 'briefcase-business', 'wrench', 'folder-open', 'mail'];

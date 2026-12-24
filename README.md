@@ -17,9 +17,9 @@ Rabi Node.js 22 ali novejši.
 
 ## Struktura
 
-- `src/data/profil.js` vsa vsebina strani v slovenščini
-- `src/data/profil.en.js` in `profil.hr.js` ista vsebina v angleščini in hrvaščini
-- `src/data/besedila.js` gumbi, naslovi in sporočila za vsak jezik
+- `src/data/profil.js` vsa vsebina strani v vseh treh jezikih
+- `src/data/besedila.js` gumbi, naslovi in sporočila v vseh treh jezikih
+- `src/data/prevod.ts` iz vsebine vzame izbran jezik
 - `src/data/jeziki-strani.js` seznam jezikov strani in zastavic
 - `src/data/pot.js` doda `/portfolio` pred poti do slik in strani
 - `src/components/Stran.astro` cela stran
@@ -35,9 +35,21 @@ Rabi Node.js 22 ali novejši.
 
 ## Jeziki
 
-Slovenska stran je na `/`, angleška na `/en/` in hrvaška na `/hr/`. Ko kaj spremenim v `profil.js`, moram to popraviti tudi v `profil.en.js` in `profil.hr.js`. Mail, slika, CV in povezave se vzamejo samo iz `profil.js`.
+Slovenska stran je na `/`, angleška na `/en/` in hrvaška na `/hr/`.
 
-Nov jezik dodam v `jeziki-strani.js`, naredim `profil.xx.js`, dodam besedila v `besedila.js`, stran `src/pages/xx/index.astro` in jezik vpišem v `astro.config.mjs`.
+Vsi prevodi so skupaj pri vsakem besedilu, tako da vse spremenim na enem mestu:
+
+```js
+opomba: {
+  sl: 'Predvidena diploma 2027',
+  en: 'Expected graduation 2027',
+  hr: 'Očekivana diploma 2027.',
+},
+```
+
+Kar je v vseh jezikih enako (mail, povezave, slike, ikone, ravni veščin), je zapisano samo enkrat. Če kakšen prevod manjka, se build ustavi in izpiše kje.
+
+Nov jezik dodam v `jeziki-strani.js`, dopišem prevode v `profil.js` in `besedila.js`, naredim stran `src/pages/xx/index.astro` in jezik vpišem v `astro.config.mjs`.
 
 ## CV, logotipi in slike
 

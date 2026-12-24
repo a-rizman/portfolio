@@ -12,6 +12,7 @@ interface Vnos {
   od: string;
   do: string;
   opis: string;
+  opomba?: string;
   tocke?: string[];
   oznake: string[];
   ikona: string;
@@ -30,7 +31,10 @@ const { seznam } = Astro.props;
       <div class="tl-body">
         <div class="tl-head">
           <h3>{e.naziv}</h3>
-          <span class="date"><Icon name="calendar" size={14} />{e.od} <span class="arrow">→</span> <b>{e.do}</b></span>
+          <div class="tl-when">
+            <span class="date"><Icon name="calendar" size={14} />{e.od} <span class="arrow">→</span> <b>{e.do}</b></span>
+            {e.opomba && <span class="date date-note">{e.opomba}</span>}
+          </div>
         </div>
         <p class="meta"><span><Icon name="building-2" size={14} />{e.ustanova ?? e.podjetje}</span><span><Icon name="map-pin" size={14} />{e.kraj}</span></p>
         <p class="desc">{e.opis}</p>
