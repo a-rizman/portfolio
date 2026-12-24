@@ -145,7 +145,7 @@ const polja: Polje[] = [
           <div class="skills">
             {poRavni(g.seznam).map((s) => (
               <div class="skill">
-                <span class="skill-ico">{s.ikona ? <Icon name={s.ikona} size={24} brand class={`ico-${s.ikona}`} /> : <b>{s.kratica}</b>}</span>
+                <span class="skill-ico" aria-hidden="true">{s.ikona ? <Icon name={s.ikona} size={24} brand class={`ico-${s.ikona}`} /> : <b>{s.kratica}</b>}</span>
                 <div class="skill-body">
                   <div class="skill-top"><span class="skill-name">{s.ime}</span><span class={`level level-${s.raven}`}>{t.ravni[s.raven as Raven][0]}</span></div>
                   <p class="skill-meta">{s.opis}</p>
@@ -162,7 +162,7 @@ const polja: Polje[] = [
           {jeziki.map((j) => (
             <div class="lang">
               <img class="lang-badge" src={pot(j.zastava)} alt="" width="40" height="40" />
-              <div><p><b>{j.jezik}</b> <span class="muted">· {j.raven}</span></p><p class="muted small">{j.opis}</p></div>
+              <div><p><b>{j.jezik}</b> <span class="muted"><span aria-hidden="true">·</span> {j.raven}</span></p><p class="muted small">{j.opis}</p></div>
             </div>
           ))}
         </div>
@@ -190,7 +190,7 @@ const polja: Polje[] = [
               {p.slika ? <img src={pot(p.slika)} alt="" loading="lazy" /> : <Icon name={p.ikona || 'folder-open'} size={40} />}
             </div>
             <div class="project-body">
-              <p class="project-cat">{p.kategorija} · {p.leto}</p>
+              <p class="project-cat">{p.kategorija} <span aria-hidden="true">·</span> {p.leto}</p>
               <h3>{p.naslov}</h3>
               <p class="desc">{p.opis}</p>
               <ul class="chips light">{p.tehnologije.map((o) => <li>{o}</li>)}</ul>
