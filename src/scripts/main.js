@@ -52,27 +52,47 @@ buttons.forEach((b) =>
   }),
 );
 
-// kontaktni obrazec, zaenkrat odpre mail program
-// TODO: ko bo server zamenjaj mailto s fetch na svoj api
+// kontaktni obrazec, pošlje sporočilo prek web3forms.com
 const form = document.getElementById('contact-form');
 if (form) {
   const msg = form.querySelector('.form-msg');
-  form.addEventListener('submit', (ev) => {
+  const gumb = form.querySelector('button[type="submit"]');
+  const pokazi = (besedilo, stanje) => {
+    msg.textContent = besedilo;
+    msg.dataset.state = stanje;
+  };
+  form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     if (!form.checkValidity()) {
-      msg.textContent = form.dataset.napaka;
-      msg.dataset.state = 'error';
+      pokazi(form.dataset.napaka, 'error');
       form.querySelector(':invalid')?.focus();
       return;
     }
     const d = new FormData(form);
-    const body = `${d.get('sporocilo')}\n\n— ${d.get('ime')} (${d.get('email')})`;
-    const url =
-      `mailto:${form.dataset.email}` +
-      `?subject=${encodeURIComponent(d.get('zadeva'))}` +
-      `&body=${encodeURIComponent(body)}`;
-    window.location.href = url;
-    msg.textContent = form.dataset.odpiram;
-    msg.dataset.state = 'ok';
+    gumb.disabled = true;
+    pokazi(form.dataset.posiljam, 'ok');
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: form.dataset.kljuc,
+          subject: `Portfolio: ${d.get('zadeva')}`,
+          from_name: d.get('ime'),
+          name: d.get('ime'),
+          email: d.get('email'),
+          message: d.get('sporocilo'),
+          botcheck: d.has('botcheck'),
+        }),
+      });
+      const odgovor = await res.json();
+      if (!res.ok || !odgovor.success) throw new Error(odgovor.message);
+      form.reset();
+      pokazi(form.dataset.poslano, 'ok');
+    } catch {
+      pokazi(`${form.dataset.niPoslano} ${form.dataset.email}.`, 'error');
+    } finally {
+      gumb.disabled = false;
+    }
   });
 }

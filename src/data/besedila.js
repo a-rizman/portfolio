@@ -96,9 +96,9 @@ export const besedila = {
   sporocilo: { sl: 'Sporočilo', en: 'Message', hr: 'Poruka' },
   poslji: { sl: 'Pošlji sporočilo', en: 'Send message', hr: 'Pošalji poruku' },
   opomba: {
-    sl: 'Ob kliku se odpre vaš privzeti e-poštni program s pripravljenim sporočilom.',
-    en: 'Clicking the button opens your default email app with a pre-filled message.',
-    hr: 'Klikom se otvara vaš zadani program za e-poštu s pripremljenom porukom.',
+    sl: 'Sporočilo se pošlje prek Web3Forms in se uporabi samo za odgovor.',
+    en: 'Your message is sent via Web3Forms and only used to reply to you.',
+    hr: 'Poruka se šalje putem Web3Forms i koristi se samo za odgovor.',
   },
   obvezno: { sl: 'Obvezno polje', en: 'Required field', hr: 'Obavezno polje' },
   napaka: {
@@ -106,10 +106,18 @@ export const besedila = {
     en: 'Please fill in all fields and enter a valid email address.',
     hr: 'Molim ispunite sva polja i upišite valjanu adresu e-pošte.',
   },
-  odpiram: {
-    sl: 'Odpiram tvoj e-poštni program …',
-    en: 'Opening your email client …',
-    hr: 'Otvaram vaš program za e-poštu …',
+  // sporočila med pošiljanjem obrazca
+  posiljam: { sl: 'Pošiljam …', en: 'Sending …', hr: 'Šaljem …' },
+  poslano: {
+    sl: 'Hvala, sporočilo je poslano. Odgovoril bom čim prej.',
+    en: "Thank you, your message has been sent. I'll reply as soon as possible.",
+    hr: 'Hvala, poruka je poslana. Odgovorit ću što prije.',
+  },
+  // za tem se izpiše še mail
+  niPoslano: {
+    sl: 'Sporočila ni bilo mogoče poslati. Poskusite znova ali mi pišite na',
+    en: "The message couldn't be sent. Please try again or email me at",
+    hr: 'Poruku nije bilo moguće poslati. Pokušajte ponovno ili mi pišite na',
   },
   dosegljiv: {
     sl: 'Dosegljiv sem tudi prek e-pošte, GitHuba in LinkedIna.',

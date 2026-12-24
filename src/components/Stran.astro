@@ -213,7 +213,9 @@ const polja: Polje[] = [
         <h2>{t.kontakt}</h2>
         <p>{t.kontaktPod}</p>
       </header>
-      <form class="contact" id="contact-form" data-email={profil.email} data-napaka={t.napaka} data-odpiram={t.odpiram} novalidate>
+      <form class="contact" id="contact-form" data-kljuc={profil.obrazecKljuc} data-email={profil.email} data-napaka={t.napaka} data-posiljam={t.posiljam} data-poslano={t.poslano} data-ni-poslano={t.niPoslano} novalidate>
+        <!-- skrito polje za spam robote, človek ga ne vidi -->
+        <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <div class="fields">
           {polja.map((f) => (
             <label class="field" data-obvezno={t.obvezno}><span class="f-ico"><Icon name={f.ikona} size={17} /></span><input name={f.name} type={f.type} autocomplete={f.autocomplete} placeholder={`${f.label} *`} aria-label={f.label} required maxlength={f.max} /></label>

@@ -12,6 +12,8 @@ export const profil = {
   },
   // TODO: spremeni mail na lastno domeno ko jo kupiš
   email: 'aleks.rizman@gmail.com',
+  // ključ za kontaktni obrazec (web3forms.com), je javen in ni skrivnost
+  obrazecKljuc: '7070ccdb-83f0-4370-a0fd-fd7385fd1431',
   lokacija: { sl: 'Maribor, Slovenija', en: 'Maribor, Slovenia', hr: 'Maribor, Slovenija' },
   // TODO slika: daj jo v public/ in vpiši pot npr '/profil.webp'
   slika: '',

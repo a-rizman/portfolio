@@ -11,7 +11,7 @@ My personal CV and portfolio website. I'm a third-year student of Informatics an
 
 ## About the project
 
-The site shows my education, work experience, skills and projects on one page. It is available in Slovenian, English and Croatian. Projects can be filtered by category, and the contact form opens your email app with a prepared message.
+The site shows my education, work experience, skills and projects on one page. It is available in Slovenian, English and Croatian. Projects can be filtered by category, and the contact form sends messages through [Web3Forms](https://web3forms.com), since the site has no backend of its own.
 
 ## Technologies
 
